@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 聊天網站（Hello World）</title>
+    <!--
+      `index.html`
+      --------------------------------------------------------------------------
+      這是前端入口頁面。
+      - 採用純 HTML + CSS + JavaScript（不使用 React/Vue）
+      - 版面為深色主題 + 置中聊天卡片
+      - 送出訊息後，先呼叫後端 /api/chat，並顯示固定回覆「API 尚未串接」
+    -->
+    <!--
+      快取處理（重要）：
+      有些瀏覽器/開發外掛可能會快取 script.css/script.js，導致你明明改了程式，
+      但畫面仍在跑舊版邏輯。
+      這裡加上簡單的版本 query string，確保每次重大更新都能強制拿到新檔案。
+    -->
+    <link rel="stylesheet" href="./style.css?v=1" />
+  </head>
+  <body>
+    <!--
+      背景容器：負責把聊天卡片置中、呈現背景漸層
+    -->
+    <main class="page">
+      <!--
+        聊天卡片：包含標題列、訊息區、輸入列
+      -->
+      <section class="chat-card" aria-label="AI Chat">
+        <header class="chat-header">
+          <div class="brand">
+            <div class="brand-dot" aria-hidden="true"></div>
+            <div class="brand-text">
+              <div class="brand-title">AI Chat</div>
+              <div class="brand-subtitle">最基本版（尚未串接 API）</div>
+            </div>
+          </div>
+        </header>
+
+        <!--
+          訊息列表區：
+          - JavaScript 會把「使用者訊息」與「AI 回覆」動態插入到這裡
+        -->
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+        <!--
+          輸入列：
+          - input：使用者輸入
+          - button：送出
+          - 也支援 Enter 送出（Shift+Enter 保留換行的行為可之後再做）
+        -->
+        <form id="chatForm" class="chat-input" autocomplete="off">
+          <input
+            id="messageInput"
+            class="message-input"
+            type="text"
+            placeholder="輸入任何文字試試看…"
+            aria-label="訊息輸入"
+            required
+          />
+          <button id="sendBtn" class="send-btn" type="submit">送出</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="./script.js?v=1"></script>
+  </body>
+</html>
+

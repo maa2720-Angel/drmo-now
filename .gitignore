@@ -1,0 +1,17 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 環境變數檔（通常包含 API Key，不應提交）
+.env
+.env.*
+
+# macOS 系統檔
+.DS_Store
+
+# 日誌檔（避免把執行/錯誤紀錄提交上去）
+*.log
+
